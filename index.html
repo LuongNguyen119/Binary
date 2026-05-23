@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Cụ Chuyển Đổi Nhị Phân Cao Cấp</title>
+    <style>
+        /* Định nghĩa bảng màu hiện đại (Modern Tech Dark Theme) */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary-glow: #38bdf8;
+            --secondary-glow: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* Đổi sang cột để đẩy copyright xuống dưới */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Khung chứa chính với hiệu ứng kính mờ (Glassmorphism) */
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(56, 189, 248, 0.1);
+            width: 100%;
+            max-width: 700px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .header-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Nút hành động nhanh */
+        .btn-action {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+            margin-left: 5px;
+        }
+
+        .btn-action:hover {
+            background: var(--primary-glow);
+            color: #0f172a;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            line-height: 1.5;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Hiệu ứng phát sáng khi nhấn vào ô nhập liệu */
+        .text-zone:focus-within textarea {
+            outline: none;
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .binary-zone:focus-within textarea {
+            outline: none;
+            border-color: var(--secondary-glow);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+        }
+
+        /* Biểu tượng mũi tên chuyển đổi ở giữa */
+        .arrow-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .arrow-icon {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .arrow-icon:hover {
+            transform: rotate(180deg);
+            color: var(--primary-glow);
+            border-color: var(--primary-glow);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        /* Bảng thông tin đặt ngay trên ô Nhị phân */
+        .binary-header-footer {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .stat-item span {
+            color: var(--secondary-glow);
+            font-weight: bold;
+        }
+
+        .note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .note::before {
+            content: "ℹ";
+            color: var(--secondary-glow);
+        }
+
+        /* THÀNH PHẦN MỚI: Phần Copyright ở cuối trang */
+        footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        footer a {
+            color: var(--primary-glow);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--secondary-glow);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Binary Decoder & Encoder</h1>
+
+        <!-- Phần chữ bình thường -->
+        <div class="section text-zone">
+            <div class="header-box">
+                <label for="textInput">Văn bản bình thường</label>
+                <div>
+                    <button class="btn-action" onclick="clearText('textInput')">Xóa</button>
+                    <button class="btn-action" onclick="copyText('textInput')">Sao chép</button>
+                </div>
+            </div>
+            <textarea id="textInput" placeholder="Nhập chữ ở đây để mã hóa..."></textarea>
+        </div>
+
+        <div class="arrow-divider">
+            <div class="arrow-icon" onclick="swapFocus()">⇄</div>
+        </div>
+
+        <!-- Phần mã nhị phân -->
+        <div class="section binary-zone">
+            <div class="header-box">
+                <label for="binaryInput">Mã nhị phân (Binary)</label>
+                <div>
+                    <button class="btn-action" onclick="clearText('binaryInput')">Xóa</button>
+                    <button class="btn-action" onclick="copyText('binaryInput')">Sao chép</button>
+                </div>
+            </div>
+
+            <div class="binary-header-footer">
+                <div class="stat-item">Tổng số Byte: <span id="byteCount">0</span></div>
+                <div class="stat-item">Số bit 1: <span id="bitOneCount">0</span></div>
+                <div class="stat-item">Số bit 0: <span id="bitZeroCount">0</span></div>
+            </div>
+
+            <textarea id="binaryInput" placeholder="Nhập chuỗi 0101... (cách nhau bằng khoảng trắng)"></textarea>
+            <div class="note">Mỗi cụm 8-bit đại diện cho 1 ký tự UTF-8.</div>
+        </div>
+    </div>
+
+    <!-- FOOTER COPYRIGHT -->
+    <footer>
+        &copy; <span id="year"></span> Phát triển bởi <a href="https://www.facebook.com/luongnguyenproducer">Luong
+            Nguyen</a> and <a href="#">Thanh Thao</a>. Mọi
+        quyền được bảo lưu.
+    </footer>
+
+    <script>
+        const textInput = document.getElementById('textInput');
+        const binaryInput = document.getElementById('binaryInput');
+        const byteCountEl = document.getElementById('byteCount');
+        const bitOneCountEl = document.getElementById('bitOneCount');
+        const bitZeroCountEl = document.getElementById('bitZeroCount');
+
+        // Tự động cập nhật năm cho footer copyright
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // Chuyển từ Chữ -> Nhị phân
+        function textToBinary(text) {
+            const encoder = new TextEncoder();
+            const view = encoder.encode(text);
+            return Array.from(view)
+                .map(byte => byte.toString(2).padStart(8, '0'))
+                .join(' ');
+        }
+
+        // Chuyển từ Nhị phân -> Chữ
+        function binaryToText(binary) {
+            try {
+                const cleanBinary = binary.trim().replace(/[^01\s]/g, '');
+                if (!cleanBinary) return '';
+
+                const binaryArray = cleanBinary.split(/\s+/);
+                const byteArray = new Uint8Array(
+                    binaryArray.map(bin => parseInt(bin, 2))
+                );
+
+                const decoder = new TextDecoder();
+                return decoder.decode(byteArray);
+            } catch (e) {
+                return "[Lỗi: Chuỗi nhị phân không hợp lệ]";
+            }
+        }
+
+        // Hàm cập nhật số liệu ở thanh thông tin
+        function updateBinaryStats(binaryString) {
+            const cleanBinary = binaryString.replace(/[^01]/g, '');
+
+            if (cleanBinary.length === 0) {
+                byteCountEl.innerText = '0';
+                bitOneCountEl.innerText = '0';
+                bitZeroCountEl.innerText = '0';
+                return;
+            }
+
+            const bytes = Math.ceil(cleanBinary.length / 8);
+            let ones = 0;
+            let zeros = 0;
+
+            for (let char of cleanBinary) {
+                if (char === '1') ones++;
+                else if (char === '0') zeros++;
+            }
+
+            byteCountEl.innerText = bytes;
+            bitOneCountEl.innerText = ones;
+            bitZeroCountEl.innerText = zeros;
+        }
+
+        // Xử lý sự kiện gõ phím ô chữ
+        textInput.addEventListener('input', () => {
+            if (document.activeElement === textInput) {
+                const binaryResult = textToBinary(textInput.value);
+                binaryInput.value = binaryResult;
+                updateBinaryStats(binaryResult);
+            }
+        });
+
+        // Xử lý sự kiện gõ phím ô nhị phân
+        binaryInput.addEventListener('input', () => {
+            if (document.activeElement === binaryInput) {
+                textInput.value = binaryToText(binaryInput.value);
+                updateBinaryStats(binaryInput.value);
+            }
+        });
+
+        // Hàm sao chép nhanh
+        function copyText(id) {
+            const target = document.getElementById(id);
+            if (!target.value) return;
+
+            navigator.clipboard.writeText(target.value).then(() => {
+                const btn = target.parentElement.querySelector('.btn-action:last-child');
+                const originalText = btn.innerText;
+                btn.innerText = "Đã chép! ✓";
+                btn.style.background = "#2ecc71";
+                btn.style.color = "#fff";
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "";
+                    btn.style.color = "";
+                }, 1500);
+            });
+        }
+
+        // Hàm xóa nhanh nội dung cả 2 ô
+        function clearText(id) {
+            textInput.value = '';
+            binaryInput.value = '';
+            updateBinaryStats('');
+        }
+
+        // Hàm đổi vùng chọn nhanh khi bấm nút mũi tên ở giữa
+        function swapFocus() {
+            if (document.activeElement === textInput) {
+                binaryInput.focus();
+            } else {
+                textInput.focus();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
