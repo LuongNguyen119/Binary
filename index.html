@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Công Cụ Chuyển Đổi Nhị Phân Cao Cấp</title>
     <style>
-        /* Định nghĩa bảng màu hiện đại (Modern Tech Dark Theme) */
         :root {
             --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
             --card-bg: rgba(30, 41, 59, 0.7);
@@ -30,13 +29,11 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            /* Đổi sang cột để đẩy copyright xuống dưới */
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
 
-        /* Khung chứa chính với hiệu ứng kính mờ (Glassmorphism) */
         .container {
             background: var(--card-bg);
             backdrop-filter: blur(16px);
@@ -82,7 +79,6 @@
             letter-spacing: 1px;
         }
 
-        /* Nút hành động nhanh */
         .btn-action {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-color);
@@ -117,7 +113,6 @@
             transition: all 0.3s ease;
         }
 
-        /* Hiệu ứng phát sáng khi nhấn vào ô nhập liệu */
         .text-zone:focus-within textarea {
             outline: none;
             border-color: var(--primary-glow);
@@ -131,7 +126,6 @@
             color: #c084fc;
         }
 
-        /* Biểu tượng mũi tên chuyển đổi ở giữa */
         .arrow-divider {
             display: flex;
             justify-content: center;
@@ -161,7 +155,6 @@
             background: rgba(56, 189, 248, 0.1);
         }
 
-        /* Bảng thông tin đặt ngay trên ô Nhị phân */
         .binary-header-footer {
             background: rgba(15, 23, 42, 0.4);
             border: 1px solid var(--border-color);
@@ -194,7 +187,6 @@
             color: var(--secondary-glow);
         }
 
-        /* THÀNH PHẦN MỚI: Phần Copyright ở cuối trang */
         footer {
             margin-top: 25px;
             font-size: 13px;
@@ -224,7 +216,7 @@
         <!-- Phần chữ bình thường -->
         <div class="section text-zone">
             <div class="header-box">
-                <label for="textInput">Văn bản bình thường</label>
+                <label for="textInput">Văn bản thường</label>
                 <div>
                     <button class="btn-action" onclick="clearText('textInput')">Xóa</button>
                     <button class="btn-action" onclick="copyText('textInput')">Sao chép</button>
@@ -261,7 +253,7 @@
     <!-- FOOTER COPYRIGHT -->
     <footer>
         &copy; <span id="year"></span> Phát triển bởi <a href="https://www.facebook.com/luongnguyenproducer">Luong
-            Nguyen</a> and <a href="#">Thanh Thao</a>. Mọi
+            Nguyen</a> and <a href="https://www.instagram.com/thah.thqo_/">Thanh Thao</a>. Mọi
         quyền được bảo lưu.
     </footer>
 
@@ -272,10 +264,8 @@
         const bitOneCountEl = document.getElementById('bitOneCount');
         const bitZeroCountEl = document.getElementById('bitZeroCount');
 
-        // Tự động cập nhật năm cho footer copyright
         document.getElementById('year').innerText = new Date().getFullYear();
 
-        // Chuyển từ Chữ -> Nhị phân
         function textToBinary(text) {
             const encoder = new TextEncoder();
             const view = encoder.encode(text);
@@ -284,7 +274,6 @@
                 .join(' ');
         }
 
-        // Chuyển từ Nhị phân -> Chữ
         function binaryToText(binary) {
             try {
                 const cleanBinary = binary.trim().replace(/[^01\s]/g, '');
@@ -302,7 +291,6 @@
             }
         }
 
-        // Hàm cập nhật số liệu ở thanh thông tin
         function updateBinaryStats(binaryString) {
             const cleanBinary = binaryString.replace(/[^01]/g, '');
 
@@ -327,7 +315,6 @@
             bitZeroCountEl.innerText = zeros;
         }
 
-        // Xử lý sự kiện gõ phím ô chữ
         textInput.addEventListener('input', () => {
             if (document.activeElement === textInput) {
                 const binaryResult = textToBinary(textInput.value);
@@ -336,7 +323,6 @@
             }
         });
 
-        // Xử lý sự kiện gõ phím ô nhị phân
         binaryInput.addEventListener('input', () => {
             if (document.activeElement === binaryInput) {
                 textInput.value = binaryToText(binaryInput.value);
@@ -344,7 +330,6 @@
             }
         });
 
-        // Hàm sao chép nhanh
         function copyText(id) {
             const target = document.getElementById(id);
             if (!target.value) return;
@@ -364,14 +349,12 @@
             });
         }
 
-        // Hàm xóa nhanh nội dung cả 2 ô
         function clearText(id) {
             textInput.value = '';
             binaryInput.value = '';
             updateBinaryStats('');
         }
 
-        // Hàm đổi vùng chọn nhanh khi bấm nút mũi tên ở giữa
         function swapFocus() {
             if (document.activeElement === textInput) {
                 binaryInput.focus();
